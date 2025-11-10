@@ -1,694 +1,98 @@
-<!doctype html>
-<html lang="id">
- <head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistem Inventaris dan Aduan</title>
-  <script src="/_sdk/data_sdk.js"></script>
-  <script src="/_sdk/element_sdk.js"></script>
+  <title>Inventori Barang</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      height: 100%;
-    }
-    html {
-      height: 100%;
-    }
-    .toast {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 16px 24px;
-      border-radius: 8px;
-      color: white;
-      font-weight: 500;
-      z-index: 1000;
-      animation: slideIn 0.3s ease-out;
-    }
-    @keyframes slideIn {
-      from {
-        transform: translateX(400px);
-        opacity: 0;
-      }
-      to {
-        transform: translateX(0);
-        opacity: 1;
-      }
-    }
-    .modal-backdrop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-    }
-    .modal-content {
-      background: white;
-      border-radius: 12px;
-      padding: 24px;
-      max-width: 500px;
-      width: 90%;
-      max-height: 90%;
-      overflow-y: auto;
-    }
-  </style>
-  <style>@view-transition { navigation: auto; }</style>
- </head>
- <body>
-  <div id="app" class="min-h-full"><!-- Navigation -->
-   <nav id="navbar" class="shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div class="flex justify-between items-center h-16">
-      <h1 id="app-title" class="font-bold">Sistem Inventaris dan Aduan</h1>
-      <div class="flex space-x-4"><a href="#inventory" id="nav-inventory" class="px-4 py-2 rounded-lg font-medium transition-colors">Inventaris</a> <a href="#reports" id="nav-reports" class="px-4 py-2 rounded-lg font-medium transition-colors">Aduan</a>
-      </div>
-     </div>
-    </div>
-   </nav><!-- Main Content -->
-   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><!-- Inventory Section -->
-    <section id="inventory-section">
-     <div class="mb-8">
-      <h2 id="inventory-title" class="font-bold mb-2">Inventaris Alat</h2>
-      <p id="inventory-subtitle" class="text-sm">Kelola dan pantau semua alat yang tersedia</p>
-     </div><!-- Add Inventory Form -->
-     <div id="inventory-form-card" class="rounded-lg shadow-md p-6 mb-8">
-      <h3 class="font-semibold mb-4">Tambah Alat Baru</h3>
-      <form id="inventory-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-       <div><label for="nama-alat" class="block text-sm font-medium mb-1">Nama Alat</label> <input type="text" id="nama-alat" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2">
-       </div>
-       <div><label for="kategori" class="block text-sm font-medium mb-1">Kategori</label> <select id="kategori" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2"> <option value="">Pilih Kategori</option> <option value="Elektronik">Elektronik</option> <option value="Furniture">Furniture</option> <option value="Alat Tulis">Alat Tulis</option> <option value="Komputer">Komputer</option> <option value="Lainnya">Lainnya</option> </select>
-       </div>
-       <div><label for="jumlah" class="block text-sm font-medium mb-1">Jumlah</label> <input type="number" id="jumlah" required min="1" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2">
-       </div>
-       <div><label for="kondisi" class="block text-sm font-medium mb-1">Kondisi</label> <select id="kondisi" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2"> <option value="">Pilih Kondisi</option> <option value="Baik">Baik</option> <option value="Rusak Ringan">Rusak Ringan</option> <option value="Rusak Berat">Rusak Berat</option> </select>
-       </div>
-       <div class="md:col-span-2"><label for="lokasi" class="block text-sm font-medium mb-1">Lokasi</label> <input type="text" id="lokasi" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2">
-       </div>
-       <div class="md:col-span-2"><button type="submit" id="submit-inventory-btn" class="w-full py-2 px-4 rounded-lg font-medium transition-colors"> Tambah Alat </button>
-       </div>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <div class="container mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center">Inventori Barang</h1>
+
+    <!-- Form Tambah Barang -->
+    <div class="bg-white p-6 rounded-2xl shadow mb-6">
+      <h2 class="text-xl font-semibold mb-4">Tambah Barang</h2>
+      <form id="addForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <input type="text" id="namaBarang" placeholder="Nama Barang" class="p-2 border rounded-lg">
+        <input type="number" id="stokBarang" placeholder="Stok" class="p-2 border rounded-lg">
+        <input type="text" id="kategoriBarang" placeholder="Kategori" class="p-2 border rounded-lg">
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-lg">Tambah</button>
       </form>
-     </div><!-- Inventory List -->
-     <div id="inventory-list-card" class="rounded-lg shadow-md p-6">
-      <h3 class="font-semibold mb-4">Daftar Inventaris</h3>
-      <div id="inventory-list" class="space-y-4"></div>
-      <div id="inventory-empty" class="text-center py-8 hidden">
-       <p class="text-sm">Belum ada data inventaris. Tambahkan alat pertama Anda!</p>
-      </div>
-     </div>
-    </section><!-- Reports Section -->
-    <section id="reports-section" class="hidden">
-     <div class="mb-8">
-      <h2 id="reports-title" class="font-bold mb-2">Pelaporan Aduan</h2>
-      <p id="reports-subtitle" class="text-sm">Laporkan masalah atau keluhan Anda</p>
-     </div><!-- Add Report Form -->
-     <div id="report-form-card" class="rounded-lg shadow-md p-6 mb-8">
-      <h3 class="font-semibold mb-4">Buat Aduan Baru</h3>
-      <form id="report-form" class="space-y-4">
-       <div><label for="nama-pelapor" class="block text-sm font-medium mb-1">Nama Pelapor</label> <input type="text" id="nama-pelapor" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2">
-       </div>
-       <div><label for="judul-aduan" class="block text-sm font-medium mb-1">Judul Aduan</label> <input type="text" id="judul-aduan" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2">
-       </div>
-       <div><label for="deskripsi" class="block text-sm font-medium mb-1">Deskripsi</label> <textarea id="deskripsi" required rows="4" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2"></textarea>
-       </div>
-       <div><label for="prioritas" class="block text-sm font-medium mb-1">Prioritas</label> <select id="prioritas" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2"> <option value="">Pilih Prioritas</option> <option value="Rendah">Rendah</option> <option value="Sedang">Sedang</option> <option value="Tinggi">Tinggi</option> </select>
-       </div><button type="submit" id="submit-report-btn" class="w-full py-2 px-4 rounded-lg font-medium transition-colors"> Kirim Aduan </button>
-      </form>
-     </div><!-- Reports List -->
-     <div id="reports-list-card" class="rounded-lg shadow-md p-6">
-      <h3 class="font-semibold mb-4">Daftar Aduan</h3>
-      <div id="reports-list" class="space-y-4"></div>
-      <div id="reports-empty" class="text-center py-8 hidden">
-       <p class="text-sm">Belum ada aduan. Buat aduan pertama Anda!</p>
-      </div>
-     </div>
-    </section>
-   </main>
-  </div><!-- Delete Confirmation Modal -->
-  <div id="delete-modal" class="modal-backdrop hidden">
-   <div class="modal-content">
-    <h3 class="font-bold text-lg mb-4">Konfirmasi Hapus</h3>
-    <p class="mb-6">Apakah Anda yakin ingin menghapus item ini?</p>
-    <div class="flex justify-end space-x-3"><button id="cancel-delete-btn" class="px-4 py-2 rounded-lg font-medium transition-colors">Batal</button> <button id="confirm-delete-btn" class="px-4 py-2 rounded-lg font-medium transition-colors">Hapus</button>
     </div>
-   </div>
+
+    <!-- Tabel Barang -->
+    <div class="bg-white p-6 rounded-2xl shadow">
+      <h2 class="text-xl font-semibold mb-4">Daftar Barang</h2>
+      <table class="min-w-full border">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="border px-4 py-2">No</th>
+            <th class="border px-4 py-2">Nama Barang</th>
+            <th class="border px-4 py-2">Stok</th>
+            <th class="border px-4 py-2">Kategori</th>
+            <th class="border px-4 py-2">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="barangTable"></tbody>
+      </table>
+    </div>
   </div>
+
   <script>
-    const defaultConfig = {
-      background_color: "#f0f4f8",
-      surface_color: "#ffffff",
-      text_color: "#1e293b",
-      primary_action_color: "#3b82f6",
-      secondary_action_color: "#64748b",
-      font_family: "system-ui",
-      font_size: 16,
-      app_title: "Sistem Inventaris dan Aduan",
-      inventory_title: "Inventaris Alat",
-      report_title: "Pelaporan Aduan"
-    };
+    // Gunakan localStorage sebagai penyimpanan lokal
+    let dataBarang = JSON.parse(localStorage.getItem('inventori')) || [];
 
-    let allData = [];
-    let currentSection = 'inventory';
-    let itemToDelete = null;
-
-    const dataHandler = {
-      onDataChanged(data) {
-        allData = data;
-        renderInventoryList();
-        renderReportsList();
-      }
-    };
-
-    async function init() {
-      if (window.dataSdk) {
-        const result = await window.dataSdk.init(dataHandler);
-        if (!result.isOk) {
-          showToast('Gagal menginisialisasi sistem', 'error');
-        }
+    function renderTable() {
+      const table = document.getElementById('barangTable');
+      table.innerHTML = '';
+      if (dataBarang.length === 0) {
+        table.innerHTML = `<tr><td colspan="5" class="text-center py-4">Belum ada data</td></tr>`;
+        return;
       }
 
-      if (window.elementSdk) {
-        await window.elementSdk.init({
-          defaultConfig,
-          onConfigChange: async (config) => {
-            applyStyles(config);
-          },
-          mapToCapabilities: (config) => ({
-            recolorables: [
-              {
-                get: () => config.background_color || defaultConfig.background_color,
-                set: (value) => {
-                  config.background_color = value;
-                  window.elementSdk.setConfig({ background_color: value });
-                }
-              },
-              {
-                get: () => config.surface_color || defaultConfig.surface_color,
-                set: (value) => {
-                  config.surface_color = value;
-                  window.elementSdk.setConfig({ surface_color: value });
-                }
-              },
-              {
-                get: () => config.text_color || defaultConfig.text_color,
-                set: (value) => {
-                  config.text_color = value;
-                  window.elementSdk.setConfig({ text_color: value });
-                }
-              },
-              {
-                get: () => config.primary_action_color || defaultConfig.primary_action_color,
-                set: (value) => {
-                  config.primary_action_color = value;
-                  window.elementSdk.setConfig({ primary_action_color: value });
-                }
-              },
-              {
-                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
-                set: (value) => {
-                  config.secondary_action_color = value;
-                  window.elementSdk.setConfig({ secondary_action_color: value });
-                }
-              }
-            ],
-            borderables: [],
-            fontEditable: {
-              get: () => config.font_family || defaultConfig.font_family,
-              set: (value) => {
-                config.font_family = value;
-                window.elementSdk.setConfig({ font_family: value });
-              }
-            },
-            fontSizeable: {
-              get: () => config.font_size || defaultConfig.font_size,
-              set: (value) => {
-                config.font_size = value;
-                window.elementSdk.setConfig({ font_size: value });
-              }
-            }
-          }),
-          mapToEditPanelValues: (config) => new Map([
-            ["app_title", config.app_title || defaultConfig.app_title],
-            ["inventory_title", config.inventory_title || defaultConfig.inventory_title],
-            ["report_title", config.report_title || defaultConfig.report_title]
-          ])
-        });
-
-        applyStyles(window.elementSdk.config);
-      } else {
-        applyStyles(defaultConfig);
-      }
-
-      setupEventListeners();
-      handleNavigation();
+      dataBarang.forEach((item, index) => {
+        table.innerHTML += `
+          <tr class="hover:bg-gray-50">
+            <td class="border px-4 py-2 text-center">${index + 1}</td>
+            <td class="border px-4 py-2">${item.nama}</td>
+            <td class="border px-4 py-2 text-center">${item.stok}</td>
+            <td class="border px-4 py-2 text-center">${item.kategori}</td>
+            <td class="border px-4 py-2 text-center">
+              <button onclick="hapusBarang(${index})" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">Hapus</button>
+            </td>
+          </tr>
+        `;
+      });
     }
 
-    function applyStyles(config) {
-      const bgColor = config.background_color || defaultConfig.background_color;
-      const surfaceColor = config.surface_color || defaultConfig.surface_color;
-      const textColor = config.text_color || defaultConfig.text_color;
-      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
-      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-      const fontFamily = config.font_family || defaultConfig.font_family;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      document.body.style.backgroundColor = bgColor;
-      document.body.style.color = textColor;
-      document.body.style.fontFamily = `${fontFamily}, system-ui, -apple-system, sans-serif`;
-      document.body.style.fontSize = `${fontSize}px`;
-
-      document.getElementById('app').style.backgroundColor = bgColor;
-      document.getElementById('navbar').style.backgroundColor = surfaceColor;
-      document.getElementById('app-title').textContent = config.app_title || defaultConfig.app_title;
-      document.getElementById('app-title').style.color = textColor;
-      document.getElementById('app-title').style.fontSize = `${fontSize * 1.5}px`;
-
-      document.getElementById('inventory-title').textContent = config.inventory_title || defaultConfig.inventory_title;
-      document.getElementById('inventory-title').style.color = textColor;
-      document.getElementById('inventory-title').style.fontSize = `${fontSize * 1.75}px`;
-
-      document.getElementById('reports-title').textContent = config.report_title || defaultConfig.report_title;
-      document.getElementById('reports-title').style.color = textColor;
-      document.getElementById('reports-title').style.fontSize = `${fontSize * 1.75}px`;
-
-      const subtitles = [document.getElementById('inventory-subtitle'), document.getElementById('reports-subtitle')];
-      subtitles.forEach(el => {
-        el.style.color = textColor;
-        el.style.fontSize = `${fontSize * 0.875}px`;
-      });
-
-      const navLinks = [document.getElementById('nav-inventory'), document.getElementById('nav-reports')];
-      navLinks.forEach(link => {
-        link.style.color = textColor;
-        link.style.fontSize = `${fontSize}px`;
-      });
-
-      const cards = [
-        document.getElementById('inventory-form-card'),
-        document.getElementById('inventory-list-card'),
-        document.getElementById('report-form-card'),
-        document.getElementById('reports-list-card')
-      ];
-      cards.forEach(card => {
-        card.style.backgroundColor = surfaceColor;
-        card.style.color = textColor;
-      });
-
-      const headings = document.querySelectorAll('h3');
-      headings.forEach(h => {
-        h.style.color = textColor;
-        h.style.fontSize = `${fontSize * 1.25}px`;
-      });
-
-      const labels = document.querySelectorAll('label');
-      labels.forEach(label => {
-        label.style.color = textColor;
-        label.style.fontSize = `${fontSize * 0.875}px`;
-      });
-
-      const inputs = document.querySelectorAll('input, select, textarea');
-      inputs.forEach(input => {
-        input.style.borderColor = secondaryColor;
-        input.style.color = textColor;
-        input.style.fontSize = `${fontSize}px`;
-      });
-
-      const primaryButtons = [
-        document.getElementById('submit-inventory-btn'),
-        document.getElementById('submit-report-btn'),
-        document.getElementById('confirm-delete-btn')
-      ];
-      primaryButtons.forEach(btn => {
-        btn.style.backgroundColor = primaryColor;
-        btn.style.color = '#ffffff';
-        btn.style.fontSize = `${fontSize}px`;
-      });
-
-      const secondaryButtons = [document.getElementById('cancel-delete-btn')];
-      secondaryButtons.forEach(btn => {
-        btn.style.backgroundColor = secondaryColor;
-        btn.style.color = '#ffffff';
-        btn.style.fontSize = `${fontSize}px`;
-      });
-
-      renderInventoryList();
-      renderReportsList();
-    }
-
-    function setupEventListeners() {
-      document.getElementById('inventory-form').addEventListener('submit', handleInventorySubmit);
-      document.getElementById('report-form').addEventListener('submit', handleReportSubmit);
-      document.getElementById('nav-inventory').addEventListener('click', (e) => {
-        e.preventDefault();
-        showSection('inventory');
-      });
-      document.getElementById('nav-reports').addEventListener('click', (e) => {
-        e.preventDefault();
-        showSection('reports');
-      });
-      document.getElementById('cancel-delete-btn').addEventListener('click', hideDeleteModal);
-      document.getElementById('confirm-delete-btn').addEventListener('click', confirmDelete);
-
-      window.addEventListener('hashchange', handleNavigation);
-    }
-
-    function handleNavigation() {
-      const hash = window.location.hash.slice(1);
-      if (hash === 'reports') {
-        showSection('reports');
-      } else {
-        showSection('inventory');
-      }
-    }
-
-    function showSection(section) {
-      currentSection = section;
-      if (section === 'inventory') {
-        document.getElementById('inventory-section').classList.remove('hidden');
-        document.getElementById('reports-section').classList.add('hidden');
-      } else {
-        document.getElementById('inventory-section').classList.add('hidden');
-        document.getElementById('reports-section').classList.remove('hidden');
-      }
-    }
-
-    async function handleInventorySubmit(e) {
+    document.getElementById('addForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      const nama = document.getElementById('namaBarang').value.trim();
+      const stok = document.getElementById('stokBarang').value.trim();
+      const kategori = document.getElementById('kategoriBarang').value.trim();
 
-      const inventoryCount = allData.filter(item => item.type === 'inventory').length;
-      if (inventoryCount >= 999) {
-        showToast('Batas maksimum 999 item inventaris tercapai', 'error');
+      if (!nama || !stok || !kategori) {
+        alert('Semua field wajib diisi!');
         return;
       }
 
-      const btn = document.getElementById('submit-inventory-btn');
-      btn.disabled = true;
-      btn.textContent = 'Menambahkan...';
+      dataBarang.push({ nama, stok: parseInt(stok), kategori });
+      localStorage.setItem('inventori', JSON.stringify(dataBarang));
+      this.reset();
+      renderTable();
+    });
 
-      const formData = {
-        type: 'inventory',
-        nama_alat: document.getElementById('nama-alat').value,
-        kategori: document.getElementById('kategori').value,
-        jumlah: parseInt(document.getElementById('jumlah').value),
-        kondisi: document.getElementById('kondisi').value,
-        lokasi: document.getElementById('lokasi').value,
-        tanggal: new Date().toISOString()
-      };
-
-      if (window.dataSdk) {
-        const result = await window.dataSdk.create(formData);
-        if (result.isOk) {
-          showToast('Alat berhasil ditambahkan', 'success');
-          document.getElementById('inventory-form').reset();
-        } else {
-          showToast('Gagal menambahkan alat', 'error');
-        }
+    function hapusBarang(index) {
+      if (confirm('Yakin ingin menghapus barang ini?')) {
+        dataBarang.splice(index, 1);
+        localStorage.setItem('inventori', JSON.stringify(dataBarang));
+        renderTable();
       }
-
-      btn.disabled = false;
-      btn.textContent = 'Tambah Alat';
     }
 
-    async function handleReportSubmit(e) {
-      e.preventDefault();
-
-      const reportsCount = allData.filter(item => item.type === 'report').length;
-      if (reportsCount >= 999) {
-        showToast('Batas maksimum 999 aduan tercapai', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('submit-report-btn');
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-
-      const formData = {
-        type: 'report',
-        nama_pelapor: document.getElementById('nama-pelapor').value,
-        judul_aduan: document.getElementById('judul-aduan').value,
-        deskripsi: document.getElementById('deskripsi').value,
-        prioritas: document.getElementById('prioritas').value,
-        status: 'Menunggu',
-        tanggal: new Date().toISOString()
-      };
-
-      if (window.dataSdk) {
-        const result = await window.dataSdk.create(formData);
-        if (result.isOk) {
-          showToast('Aduan berhasil dikirim', 'success');
-          document.getElementById('report-form').reset();
-        } else {
-          showToast('Gagal mengirim aduan', 'error');
-        }
-      }
-
-      btn.disabled = false;
-      btn.textContent = 'Kirim Aduan';
-    }
-
-    function renderInventoryList() {
-      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
-      const surfaceColor = config.surface_color || defaultConfig.surface_color;
-      const textColor = config.text_color || defaultConfig.text_color;
-      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      const inventoryItems = allData.filter(item => item.type === 'inventory');
-      const container = document.getElementById('inventory-list');
-      const emptyState = document.getElementById('inventory-empty');
-
-      if (inventoryItems.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        emptyState.style.color = textColor;
-        emptyState.style.fontSize = `${fontSize * 0.875}px`;
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      const existingItems = new Map(
-        [...container.children].map(el => [el.dataset.itemId, el])
-      );
-
-      inventoryItems.forEach(item => {
-        if (existingItems.has(item.__backendId)) {
-          updateInventoryElement(existingItems.get(item.__backendId), item, config);
-          existingItems.delete(item.__backendId);
-        } else {
-          container.appendChild(createInventoryElement(item, config));
-        }
-      });
-
-      existingItems.forEach(el => el.remove());
-    }
-
-    function createInventoryElement(item, config) {
-      const surfaceColor = config.surface_color || defaultConfig.surface_color;
-      const textColor = config.text_color || defaultConfig.text_color;
-      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      const div = document.createElement('div');
-      div.dataset.itemId = item.__backendId;
-      div.className = 'border rounded-lg p-4';
-      div.style.borderColor = secondaryColor;
-      div.style.backgroundColor = surfaceColor;
-
-      div.innerHTML = `
-        <div class="flex justify-between items-start mb-2">
-          <h4 class="font-semibold" style="color: ${textColor}; font-size: ${fontSize * 1.125}px;">${item.nama_alat}</h4>
-          <button class="delete-btn px-3 py-1 rounded text-sm font-medium" style="background-color: #ef4444; color: #ffffff; font-size: ${fontSize * 0.875}px;">Hapus</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-sm">
-          <p style="color: ${textColor}; font-size: ${fontSize * 0.875}px;"><strong>Kategori:</strong> ${item.kategori}</p>
-          <p style="color: ${textColor}; font-size: ${fontSize * 0.875}px;"><strong>Jumlah:</strong> ${item.jumlah}</p>
-          <p style="color: ${textColor}; font-size: ${fontSize * 0.875}px;"><strong>Kondisi:</strong> ${item.kondisi}</p>
-          <p style="color: ${textColor}; font-size: ${fontSize * 0.875}px;"><strong>Lokasi:</strong> ${item.lokasi}</p>
-        </div>
-      `;
-
-      div.querySelector('.delete-btn').addEventListener('click', () => showDeleteModal(item));
-      return div;
-    }
-
-    function updateInventoryElement(element, item, config) {
-      const textColor = config.text_color || defaultConfig.text_color;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      element.querySelector('h4').textContent = item.nama_alat;
-      element.querySelector('h4').style.color = textColor;
-      element.querySelector('h4').style.fontSize = `${fontSize * 1.125}px`;
-
-      const paragraphs = element.querySelectorAll('p');
-      paragraphs[0].innerHTML = `<strong>Kategori:</strong> ${item.kategori}`;
-      paragraphs[1].innerHTML = `<strong>Jumlah:</strong> ${item.jumlah}`;
-      paragraphs[2].innerHTML = `<strong>Kondisi:</strong> ${item.kondisi}`;
-      paragraphs[3].innerHTML = `<strong>Lokasi:</strong> ${item.lokasi}`;
-
-      paragraphs.forEach(p => {
-        p.style.color = textColor;
-        p.style.fontSize = `${fontSize * 0.875}px`;
-      });
-    }
-
-    function renderReportsList() {
-      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
-      const surfaceColor = config.surface_color || defaultConfig.surface_color;
-      const textColor = config.text_color || defaultConfig.text_color;
-      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      const reportItems = allData.filter(item => item.type === 'report');
-      const container = document.getElementById('reports-list');
-      const emptyState = document.getElementById('reports-empty');
-
-      if (reportItems.length === 0) {
-        container.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        emptyState.style.color = textColor;
-        emptyState.style.fontSize = `${fontSize * 0.875}px`;
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      const existingItems = new Map(
-        [...container.children].map(el => [el.dataset.itemId, el])
-      );
-
-      reportItems.forEach(item => {
-        if (existingItems.has(item.__backendId)) {
-          updateReportElement(existingItems.get(item.__backendId), item, config);
-          existingItems.delete(item.__backendId);
-        } else {
-          container.appendChild(createReportElement(item, config));
-        }
-      });
-
-      existingItems.forEach(el => el.remove());
-    }
-
-    function createReportElement(item, config) {
-      const surfaceColor = config.surface_color || defaultConfig.surface_color;
-      const textColor = config.text_color || defaultConfig.text_color;
-      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      const div = document.createElement('div');
-      div.dataset.itemId = item.__backendId;
-      div.className = 'border rounded-lg p-4';
-      div.style.borderColor = secondaryColor;
-      div.style.backgroundColor = surfaceColor;
-
-      const priorityColors = {
-        'Rendah': '#10b981',
-        'Sedang': '#f59e0b',
-        'Tinggi': '#ef4444'
-      };
-
-      div.innerHTML = `
-        <div class="flex justify-between items-start mb-2">
-          <div>
-            <h4 class="font-semibold" style="color: ${textColor}; font-size: ${fontSize * 1.125}px;">${item.judul_aduan}</h4>
-            <p class="text-sm" style="color: ${textColor}; font-size: ${fontSize * 0.875}px;">Pelapor: ${item.nama_pelapor}</p>
-          </div>
-          <button class="delete-btn px-3 py-1 rounded text-sm font-medium" style="background-color: #ef4444; color: #ffffff; font-size: ${fontSize * 0.875}px;">Hapus</button>
-        </div>
-        <p class="text-sm mb-2" style="color: ${textColor}; font-size: ${fontSize * 0.875}px;">${item.deskripsi}</p>
-        <div class="flex gap-2 text-sm">
-          <span class="px-2 py-1 rounded text-white" style="background-color: ${priorityColors[item.prioritas]}; font-size: ${fontSize * 0.75}px;">${item.prioritas}</span>
-          <span class="px-2 py-1 rounded" style="background-color: ${secondaryColor}; color: #ffffff; font-size: ${fontSize * 0.75}px;">${item.status}</span>
-        </div>
-      `;
-
-      div.querySelector('.delete-btn').addEventListener('click', () => showDeleteModal(item));
-      return div;
-    }
-
-    function updateReportElement(element, item, config) {
-      const textColor = config.text_color || defaultConfig.text_color;
-      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-      const fontSize = config.font_size || defaultConfig.font_size;
-
-      const priorityColors = {
-        'Rendah': '#10b981',
-        'Sedang': '#f59e0b',
-        'Tinggi': '#ef4444'
-      };
-
-      element.querySelector('h4').textContent = item.judul_aduan;
-      element.querySelector('h4').style.color = textColor;
-      element.querySelector('h4').style.fontSize = `${fontSize * 1.125}px`;
-
-      const paragraphs = element.querySelectorAll('p');
-      paragraphs[0].textContent = `Pelapor: ${item.nama_pelapor}`;
-      paragraphs[0].style.color = textColor;
-      paragraphs[0].style.fontSize = `${fontSize * 0.875}px`;
-
-      paragraphs[1].textContent = item.deskripsi;
-      paragraphs[1].style.color = textColor;
-      paragraphs[1].style.fontSize = `${fontSize * 0.875}px`;
-
-      const badges = element.querySelectorAll('span');
-      badges[0].textContent = item.prioritas;
-      badges[0].style.backgroundColor = priorityColors[item.prioritas];
-      badges[0].style.fontSize = `${fontSize * 0.75}px`;
-
-      badges[1].textContent = item.status;
-      badges[1].style.backgroundColor = secondaryColor;
-      badges[1].style.fontSize = `${fontSize * 0.75}px`;
-    }
-
-    function showDeleteModal(item) {
-      itemToDelete = item;
-      document.getElementById('delete-modal').classList.remove('hidden');
-    }
-
-    function hideDeleteModal() {
-      itemToDelete = null;
-      document.getElementById('delete-modal').classList.add('hidden');
-    }
-
-    async function confirmDelete() {
-      if (!itemToDelete || !window.dataSdk) return;
-
-      const btn = document.getElementById('confirm-delete-btn');
-      btn.disabled = true;
-      btn.textContent = 'Menghapus...';
-
-      const result = await window.dataSdk.delete(itemToDelete);
-      if (result.isOk) {
-        showToast('Item berhasil dihapus', 'success');
-      } else {
-        showToast('Gagal menghapus item', 'error');
-      }
-
-      btn.disabled = false;
-      btn.textContent = 'Hapus';
-      hideDeleteModal();
-    }
-
-    function showToast(message, type) {
-      const toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.textContent = message;
-      toast.style.backgroundColor = type === 'success' ? '#10b981' : '#ef4444';
-      document.body.appendChild(toast);
-
-      setTimeout(() => {
-        toast.remove();
-      }, 3000);
-    }
-
-    init();
+    // Tampilkan data saat halaman dibuka
+    renderTable();
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99c4ef4d4196b587',t:'MTc2Mjc3MTI1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
